@@ -1,0 +1,181 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Inclusive gender identity + pronouns registration app (frontend gated by Internet Identity)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Gate the entire gender registration experience behind Internet Identity login and show a friendly sign-in-required message when logged out.",
+      "acceptanceCriteria": [
+        "When not signed in, the primary UI shows a clear English message indicating sign-in is required.",
+        "When not signed in, the gender registration/status UI is not accessible (no form submission attempts possible).",
+        "When the user signs in, the app transitions to the signed-in experience without requiring a page reload."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a reusable login/logout button using the selected authorization component’s Internet Identity flow; clear cached React Query data on logout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Implement an authenticated gate using the authorization component (useInternetIdentity) so unauthenticated users only see a welcoming sign-in-required message and the LoginButton, and authenticated users see the app content without reload. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Provide an inclusive first-time registration form with the exact supportive prompt, existing-label selection, and custom label entry.",
+      "acceptanceCriteria": [
+        "For a signed-in user with no saved registration, the exact quoted prompt is shown in English.",
+        "The form provides a way to pick an existing gender label (populated from genders already registered by any users) or enter a custom gender label.",
+        "The form includes explicit English guidance that users can define their own gender label if none fit, including if they feel like no gender.",
+        "Submitting the form saves gender and pronouns for the signed-in user and updates the UI to the registered state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useGenderRegistration.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to (a) load the signed-in user’s current gender/pronouns via backend capabilities and (b) submit registration updates; include a query for all registered gender labels to populate the selection list. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/GenderRegistrationForm.tsx",
+          "operation": "create",
+          "description": "Create the inclusive registration form UI (shows the exact quoted prompt, existing-label selection from backend-provided labels, custom label input, pronouns input, and explicit guidance about defining one’s own label including feeling like no gender); on submit, call the registration mutation and transition to the registered view. Use shadcn-ui form primitives for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire GenderRegistrationForm into the signed-in experience when the signed-in user has no saved registration; ensure the form cannot render for unauthenticated users. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Show the signed-in user’s saved gender/pronouns prominently with affirming messaging and an obvious entry to edit.",
+      "acceptanceCriteria": [
+        "For a signed-in user with saved gender/pronouns, the UI displays the saved values prominently.",
+        "The UI includes an English congratulatory/affirming message for the user’s identity.",
+        "The UI includes an English message explaining gender can be fluid and can be changed any time, and provides an obvious way to enter the edit flow."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GenderStatusCard.tsx",
+          "operation": "create",
+          "description": "Create a signed-in status card that displays the saved gender label and pronouns prominently and includes inclusive, affirming English messaging about identity and gender fluidity with a clear Edit action. Use shadcn-ui Card/Button for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire GenderStatusCard into the signed-in experience when registration exists; connect the Edit action to the edit flow state. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement an edit experience for updating gender/pronouns and show an affirming success message after saving.",
+      "acceptanceCriteria": [
+        "A signed-in user with an existing registration can open an edit UI to update gender and/or pronouns.",
+        "The edit UI supports selecting from currently registered genders or entering a custom gender label (same options as initial registration).",
+        "On successful save, the UI displays an English message congratulating the user for updating to an identity more aligned with how they feel.",
+        "The updated values are reflected immediately in the signed-in user status view."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GenderEditForm.tsx",
+          "operation": "create",
+          "description": "Create an edit form that reuses the same gender-label selection/custom entry and pronouns inputs as initial registration; on save, call the registration mutation and show an affirming English success message about choosing an identity more in line with how they were feeling. Use shadcn-ui components for layout and feedback. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGenderRegistration.ts",
+          "operation": "modify",
+          "description": "Ensure the registration mutation invalidates/refetches the current user’s registration query so the status view updates immediately after edits. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the edit flow into the signed-in experience (toggle between GenderStatusCard and GenderEditForm) and ensure success messaging displays only after a successful update. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Display secondary aggregate registration statistics (total registered users and counts by gender label) without blocking the primary user status area.",
+      "acceptanceCriteria": [
+        "Backend provides a total registration count.",
+        "Backend provides a per-gender-label count breakdown (using the stored gender labels).",
+        "Frontend displays the total and breakdown in a clearly secondary section (e.g., below or in a side panel) compared to the signed-in user’s status.",
+        "Stats load successfully for signed-in users and do not block the primary user status UI from rendering."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useRegistrationStats.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to fetch total registration count and per-label breakdown from backend capabilities; keep these queries independent from the primary user registration query so they don’t block the main UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/RegistrationStatsPanel.tsx",
+          "operation": "create",
+          "description": "Create a secondary stats UI section that shows total registrations and a per-label count list/table; render loading/empty states that don’t interfere with the primary signed-in status/registration area. Use shadcn-ui components for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Place RegistrationStatsPanel as a clearly secondary section (below or aside) relative to the user’s primary registration/status card; ensure it renders even if stats are loading. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a cohesive, joyful, welcoming theme across all states while avoiding a blue/purple-dominant palette.",
+      "acceptanceCriteria": [
+        "The UI has a consistent theme across the unauthenticated message, registration flow, edit flow, and stats section.",
+        "The theme feels warm/joyful (e.g., bright but accessible contrast, friendly typography) and is not primarily blue/purple.",
+        "All user-facing text is in English and reads as welcoming and inclusive."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global theme styles (CSS variables used by Tailwind/shadcn-ui) with a warm, joyful palette (avoid blue/purple dominance), consistent typography, spacing, and accessible contrast for all app states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout and component styling (using Tailwind + shadcn-ui) to the signed-out gate, registration form, status card, edit form, and stats panel so the experience feels cohesive and welcoming. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions (if needed) to support the warm/joyful design tokens and consistent component styling without shifting to a blue/purple-dominant palette."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add a generated hero illustration and render it as a static frontend image in the main experience.",
+      "acceptanceCriteria": [
+        "The generated image file is added under frontend/public/assets/generated and is displayed in the main signed-in experience (and/or landing state) without being served through the backend.",
+        "The image loads correctly in production build and does not cause layout shift issues (reasonable sizing and responsive behavior)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/inclusive-hero.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated hero illustration asset at the required path frontend/public/assets/generated/inclusive-hero.dim_1600x900.png."
+        },
+        {
+          "path": "frontend/src/components/HeroIllustration.tsx",
+          "operation": "create",
+          "description": "Create a small presentational component that renders the static hero image with responsive sizing to avoid layout shift (reserve space via intrinsic sizing/containers). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Render HeroIllustration in the main signed-in experience and/or the signed-out landing gate in a way that supports the welcoming tone without overshadowing the primary user gender status area. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

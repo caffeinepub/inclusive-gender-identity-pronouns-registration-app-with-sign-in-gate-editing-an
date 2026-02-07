@@ -1,0 +1,73 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T00:29:33.349Z",
+  "summary": "Most core frontend flows (II sign-in gate, registration/status/edit UI, warm theme, stats panel, hero image rendering) appear implemented. However, the backend’s upgrade persistence is not evidenced, the required REQ-3 prompt is not shown exactly as specified, and the required generated hero image asset file itself is not shown as added. Diff also introduces unrequested admin-token/access-control initialization behavior.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Data persists across canister upgrades according to the template’s standard stable storage approach.",
+      "reason": "The backend stores registrations in an in-memory Map (\"let genderInformation = Map.empty<Principal, GenderInformation>()\") with no stable variable / preupgrade / postupgrade persistence shown in the diff excerpt.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "For a signed-in user with no saved registration, display the exact supportive prompt: \"We value and care about getting your gender correct, please let us know how you identify and what pronouns you prefer to be used.\"",
+      "reason": "The registration form’s CardDescription text is similar but not exact (uses a period after \"correct\" and adds additional sentences beyond the quoted prompt).",
+      "evidence": [
+        "frontend/src/components/GenderRegistrationForm.tsx"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Add the generated hero illustration file under frontend/public/assets/generated (inclusive-hero.dim_1600x900.png).",
+      "reason": "The UI references the image path, but the diff summary does not show the actual PNG asset being added under frontend/public/assets/generated.",
+      "evidence": [
+        "frontend/src/components/HeroIllustration.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin-token-based access control initialization via URL parameter (caffeineAdminToken) and calling a private initialization method on the actor.",
+      "reason": "BuildRequest only asked for Internet Identity sign-in gating and gender/pronouns storage/stats. Introducing an admin secret token mechanism and explicit access-control initialization is not requested and adds an extra auth concept.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Additional access-control enforcement requiring a #user permission to register/view stats (beyond simply being a signed-in caller).",
+      "reason": "BuildRequest does not mention role/permission systems; it only requires II sign-in gating and per-caller CRUD plus aggregate stats.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/GenderEditForm.tsx",
+    "frontend/src/components/GenderRegistrationForm.tsx",
+    "frontend/src/components/GenderStatusCard.tsx",
+    "frontend/src/components/HeroIllustration.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/RegistrationStatsPanel.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

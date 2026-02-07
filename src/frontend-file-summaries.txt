@@ -1,0 +1,12 @@
+{
+  "frontend/src/App.tsx": "Main application component that handles authentication gating, displays the hero illustration, and orchestrates the registration/status/edit flow with proper type guards to ensure genderInfo is defined before passing to child components, using a warm amber-rose gradient theme.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching caller's gender information, registering/updating gender data, retrieving all gender labels, and fetching registration statistics with proper cache invalidation.",
+  "frontend/src/components/LoginButton.tsx": "Reusable authentication button component that handles Internet Identity login/logout with loading states and clears React Query cache on logout.",
+  "frontend/src/components/GenderRegistrationForm.tsx": "Inclusive first-time registration form with supportive messaging, allowing users to select existing gender labels or define custom identities with pronouns input.",
+  "frontend/src/components/GenderStatusCard.tsx": "Displays user's registered gender identity and pronouns with congratulatory messaging, fluid identity reminder, and edit button in a warm, celebratory card design.",
+  "frontend/src/components/GenderEditForm.tsx": "Edit form for updating gender identity and pronouns with the same selection options as registration, showing affirming success message on update.",
+  "frontend/src/components/RegistrationStatsPanel.tsx": "Secondary stats panel displaying total registered users and per-gender-label breakdown in a sticky sidebar card.",
+  "frontend/src/components/HeroIllustration.tsx": "Simple presentational component that renders the static hero illustration with responsive sizing and warm border styling.",
+  "frontend/src/index.css": "Global styles with warm, joyful OKLCH color system using amber and rose tones for both light and dark modes, avoiding blue/purple dominance.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with warm color palette, custom border radii, warm shadows, and Inter font family for the inclusive design system."
+}

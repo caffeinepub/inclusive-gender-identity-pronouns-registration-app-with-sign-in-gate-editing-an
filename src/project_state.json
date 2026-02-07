@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Inclusive app focused on signed-in users registering and managing their gender identity and pronouns, with supportive messaging and aggregate registration statistics.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Warm, inclusive hero illustration with diverse abstract figures, soft shapes, and a joyful color palette (inclusive-hero.dim_1600x900.png)",
+  "existing_features": [
+    {
+      "id": "feature-require-internet-identity-sign-in-to-use-the-app-if-the-user-is-not-authenticated-show-a-friendly-welcoming-message-that-they-must-sign-in-to-use-the-app-and-do-not-show-the-gender-registration-ui-until-they-are-signed-in",
+      "title": "Require Internet Identity sign-in to use the app: if the user is not authenticated, show a friendly, welcoming message that they must sign in to use the app and do not show the gender registration UI until they are signed in.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-an-inclusive-registration-form-for-signed-in-users-who-have-not-yet-registered-their-gender-display-the-exact-supportive-prompt-we-value-and-care-about-getting-your-gender-correct-please-let-us-know-how-you-identify-and-what-pronouns-you-prefer-to-be-used-the-form-must-allow-selecting-from-currently-registered-genders-or-adding-a-custom-gender-label-and-include-guidance-that-if-no-existing-option-fits-including-feeling-like-no-gender-the-user-should-define-their-own",
+      "title": "Provide an inclusive registration form for signed-in users who have not yet registered their gender: display the exact supportive prompt: \"We value and care about getting your gender correct, please let us know how you identify and what pronouns you prefer to be used.\" The form must allow selecting from currently registered genders or adding a custom gender label, and include guidance that if no existing option fits (including feeling like no gender), the user should define their own.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-show-a-signed-in-user-s-current-gender-and-pronouns-when-set-along-with-affirming-messaging-congratulate-them-on-their-identity-and-clearly-state-that-gender-is-fluid-and-they-can-change-how-they-identify-at-any-time-via-an-edit-experience-in-the-app",
+      "title": "Show a signed-in user’s current gender and pronouns when set, along with affirming messaging: congratulate them on their identity and clearly state that gender is fluid and they can change how they identify at any time via an edit experience in the app.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-edit-experience-for-updating-a-signed-in-user-s-gender-and-pronouns-after-a-successful-update-show-an-affirming-message-that-congratulates-the-user-on-choosing-an-identity-more-in-line-with-how-they-were-feeling",
+      "title": "Implement an edit experience for updating a signed-in user’s gender and pronouns. After a successful update, show an affirming message that congratulates the user on choosing an identity more in line with how they were feeling.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-aggregate-registration-statistics-secondary-to-the-user-s-own-status-expose-backend-queries-for-total-number-of-registered-users-and-a-breakdown-of-registered-gender-labels-counts-per-label-and-display-these-stats-in-the-ui-without-overshadowing-the-signed-in-user-s-gender-status-area",
+      "title": "Provide aggregate registration statistics (secondary to the user’s own status): expose backend queries for total number of registered users and a breakdown of registered gender labels (counts per label), and display these stats in the UI without overshadowing the signed-in user’s gender status area.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-and-apply-a-cohesive-joyful-welcoming-visual-theme-that-supports-an-inclusive-app-experience-consistent-colors-typography-spacing-and-component-styling-across-screens-avoid-using-a-blue-purple-dominant-palette",
+      "title": "Create and apply a cohesive, joyful, welcoming visual theme that supports an inclusive app experience (consistent colors, typography, spacing, and component styling across screens). Avoid using a blue/purple-dominant palette.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-generated-hero-illustration-asset-and-render-it-as-a-static-frontend-image-to-reinforce-the-welcoming-tone",
+      "title": "Add a generated hero illustration asset and render it as a static frontend image to reinforce the welcoming tone.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Require sign-in to use the app; show message to unauthenticated users that they must sign in",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Gender identity + pronouns registration for signed-in users, including supportive prompt when not yet registered",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Gender registration form supports selecting from existing registered genders or adding a custom gender (including guidance to define their own if none fit)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Signed-in users with gender set see their selection and pronouns plus congratulatory/affirming messaging and note that gender can be changed anytime",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Edit experience to update gender/pronouns with supportive messaging (including congratulating users on updating identity to match how they feel)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Provide total registration numbers and aggregate stats (secondary to the signed-in user’s gender status experience)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement backend data models and persistence for user gender registration: store each signed-in user’s gender label and pronouns, along with timestamps for creation and last update, keyed by the user’s Principal.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Inclusive gender identity + pronouns registration app with sign-in gate, editing, and aggregate stats",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

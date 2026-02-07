@@ -1,0 +1,146 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-require-internet-identity-sign-in-to-use-the-app-if-the-user-is-not-authenticated-show-a-friendly-welcoming-message-that-they-must-sign-in-to-use-the-app-and-do-not-show-the-gender-registration-ui-until-they-are-signed-in",
+      "featureTitle": "Require Internet Identity sign-in to use the app: if the user is not authenticated, show a friendly, welcoming message that they must sign in to use the app and do not show the gender registration UI until they are signed in.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/LoginButton.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-an-inclusive-registration-form-for-signed-in-users-who-have-not-yet-registered-their-gender-display-the-exact-supportive-prompt-we-value-and-care-about-getting-your-gender-correct-please-let-us-know-how-you-identify-and-what-pronouns-you-prefer-to-be-used-the-form-must-allow-selecting-from-currently-registered-genders-or-adding-a-custom-gender-label-and-include-guidance-that-if-no-existing-option-fits-including-feeling-like-no-gender-the-user-should-define-their-own",
+      "featureTitle": "Provide an inclusive registration form for signed-in users who have not yet registered their gender: display the exact supportive prompt: \"We value and care about getting your gender correct, please let us know how you identify and what pronouns you prefer to be used.\" The form must allow selecting from currently registered genders or adding a custom gender label, and include guidance that if no existing option fits (including feeling like no gender), the user should define their own.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/GenderRegistrationForm.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-show-a-signed-in-user-s-current-gender-and-pronouns-when-set-along-with-affirming-messaging-congratulate-them-on-their-identity-and-clearly-state-that-gender-is-fluid-and-they-can-change-how-they-identify-at-any-time-via-an-edit-experience-in-the-app",
+      "featureTitle": "Show a signed-in user’s current gender and pronouns when set, along with affirming messaging: congratulate them on their identity and clearly state that gender is fluid and they can change how they identify at any time via an edit experience in the app.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/GenderStatusCard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-edit-experience-for-updating-a-signed-in-user-s-gender-and-pronouns-after-a-successful-update-show-an-affirming-message-that-congratulates-the-user-on-choosing-an-identity-more-in-line-with-how-they-were-feeling",
+      "featureTitle": "Implement an edit experience for updating a signed-in user’s gender and pronouns. After a successful update, show an affirming message that congratulates the user on choosing an identity more in line with how they were feeling.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/GenderEditForm.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-aggregate-registration-statistics-secondary-to-the-user-s-own-status-expose-backend-queries-for-total-number-of-registered-users-and-a-breakdown-of-registered-gender-labels-counts-per-label-and-display-these-stats-in-the-ui-without-overshadowing-the-signed-in-user-s-gender-status-area",
+      "featureTitle": "Provide aggregate registration statistics (secondary to the user’s own status): expose backend queries for total number of registered users and a breakdown of registered gender labels (counts per label), and display these stats in the UI without overshadowing the signed-in user’s gender status area.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/RegistrationStatsPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-and-apply-a-cohesive-joyful-welcoming-visual-theme-that-supports-an-inclusive-app-experience-consistent-colors-typography-spacing-and-component-styling-across-screens-avoid-using-a-blue-purple-dominant-palette",
+      "featureTitle": "Create and apply a cohesive, joyful, welcoming visual theme that supports an inclusive app experience (consistent colors, typography, spacing, and component styling across screens). Avoid using a blue/purple-dominant palette.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-generated-hero-illustration-asset-and-render-it-as-a-static-frontend-image-to-reinforce-the-welcoming-tone",
+      "featureTitle": "Add a generated hero illustration asset and render it as a static frontend image to reinforce the welcoming tone.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/HeroIllustration.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
